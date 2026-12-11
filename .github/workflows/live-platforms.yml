@@ -3,6 +3,11 @@ on:
   schedule:
     - cron: '15 16,22,4,10 * * *'
   workflow_dispatch:
+  # 显式声明权限
+permissions:
+  contents: write  # 允许 git push, 创建 release 等
+  packages: write  # 如果涉及发布 GitHub Packages
+
 jobs:
   merge-m3u:
     runs-on: ubuntu-22.04
